@@ -1,10 +1,17 @@
 controller_manager:
-  ros_parameters:
-    update_rate: 30
-    use_sim_time: true
+  ros__parameters:
+    update_rate: 10
 
-    diff_cont:
-      type: diff_drive_controller/DiffDriveController
-    
-    joint_broad:
+
+    joint_state_broadcaster:
       type: joint_state_broadcaster/JointStateBroadcaster
+
+    effort_controller:
+      type: effort_controllers/JointGroupEffortController
+
+
+effort_controller:
+  ros__parameters:
+    joints:
+      - left_wheel_joint
+      - right_wheel_joint
