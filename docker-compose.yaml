@@ -1,0 +1,33 @@
+services:
+  ros:
+    build: 
+      context: .
+      dockerfile: .devcontainer/Dockerfile
+    user: "user"
+    volumes:
+      - .:/workspace:cached
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - .gazebo:/home/user/.gazebo:cached 
+      - /dev/dri:/dev/dri            # keep for OpenGL context
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia        # explicitly use NVIDIA runtime
+              count: all
+              capabilities: [gpu]
+    hostname: ros
+    extra_hosts:
+      - "ros:127.0.0.1"
+    network_mode: host
+    stdin_open: true
+    tty: true
+    environment:
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      - __NV_PRIME_RENDER_OFFLOAD=1 # Even though NVIDIA is not the primary GPU, allow this process to render on the NVIDIA GPU.”
+      - __GLX_VENDOR_LIBRARY_NAME=nvidia # “Use the NVIDIA GLX implementation (libGLX_nvidia.so) instead of Mesa.”
+      - XDG_RUNTIME_DIR=/tmp/runtime-user
+    runtime: nvidia

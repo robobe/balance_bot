@@ -1,0 +1,26 @@
+launch:
+  - arg:
+      name: "rviz_config_file"
+      default: "$(find-pkg-share robot_bringup)/config/rviz.rviz"
+  - let:
+      name: robot_description
+      value: "$(command 'xacro $(find-pkg-share robot_description)/urdf/balance_bot.xacro')"
+
+  - node:
+      pkg: rviz2
+      exec: rviz2
+      name: rviz2
+      output: screen
+      args: "-d $(var rviz_config_file)"
+  - node:
+      pkg: "robot_state_publisher"
+      exec: "robot_state_publisher"
+      name: "robot_state_publisher"
+      param:
+        - name: "robot_description"
+          value: "$(var robot_description)"
+  - node:
+      pkg: "joint_state_publisher_gui"
+      exec: "joint_state_publisher_gui"
+      name: "joint_state_publisher_gui"
+      output: screen
