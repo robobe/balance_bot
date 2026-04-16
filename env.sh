@@ -1,6 +1,6 @@
 source /usr/share/gazebo/setup.bash
 source /home/user/.bashrc
-source /opt/ros/humble/setup.bash
+source /opt/ros/jazzy/setup.bash
 source install/setup.bash
 echo '🐢 Environment ready!'
 # bash key bindings

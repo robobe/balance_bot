@@ -1,0 +1,42 @@
+launch:
+  - arg:
+      name: "bridge_config_file"
+      default: "$(find-pkg-share robot_bringup)/config/bridge.yaml"
+
+  - arg:
+      name: "world_name"
+      default: "robot.world"
+
+
+    #gazebo simulation
+  - executable:
+      cmd: gz sim -v 4 -r $(var world_name)
+      output: screen
+      env:
+        - name: GZ_SIM_RESOURCE_PATH
+          value: "$(env GZ_SIM_RESOURCE_PATH):$(find-pkg-share robot_gazebo)/worlds"
+
+    #ros-gz bridge
+  - node:
+      pkg: "ros_gz_bridge"
+      exec: "parameter_bridge"
+      output: screen
+      args:
+          "--ros-args -p config_file:=$(var bridge_config_file)"
+
+  - node:
+      pkg: robot_state_publisher
+      exec: robot_state_publisher
+      name: robot_state_publisher
+      output: screen
+      param:
+        - name: robot_description
+          value: "$(command 'xacro $(find-pkg-share robot_description)/urdf/robot.xacro')"
+          
+  - node:
+      pkg: ros_gz_sim
+      exec: create
+      output: screen
+      args:
+          "-entity my_robot -topic robot_description"
+          

@@ -4,7 +4,7 @@ launch:
       default: "$(find-pkg-share robot_bringup)/config/rviz.rviz"
   - let:
       name: robot_description
-      value: "$(command 'xacro $(find-pkg-share robot_description)/urdf/balance_bot.xacro')"
+      value: "$(command 'xacro $(find-pkg-share robot_description)/urdf/robot.xacro')"
 
   - node:
       pkg: rviz2
